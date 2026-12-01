@@ -63,7 +63,19 @@ return {
 
 		-- 画面フルスクリーン切り替え
 		-- { key = "Enter", mods = "ALT", action = act.ToggleFullScreen },
+		{
+			key = "f",
+			-- macOSの「Command」はWezTermの設定では "SUPER" と記述します
+			mods = "CTRL|SUPER",
+			action = act.ToggleFullScreen,
+		},
 
+		-- Cmd+Enter を Option+Enter と同じバイト列(ESC + CR)として送る。
+		-- ターミナルはCmdキーを配下のプログラムに渡さないため、Claude Code CLI側に
+		-- meta+enter として届けるための変換。~/.claude/keybindings.json で
+		-- meta+enter = chat:submit / enter = chat:newline に割り当てている。
+		-- 注意: Claude Codeのチャット入力欄以外（nvim, fzf等）ではESCとして作用する
+		{ key = "Enter", mods = "SUPER", action = act.SendString("\x1b\r") },
 		-- コピーモード
 		-- { key = 'X', mods = 'LEADER', action = act.ActivateKeyTable{ name = 'copy_mode', one_shot =false }, },
 		{ key = "p", mods = "LEADER", action = act.ActivateCopyMode },
