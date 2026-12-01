@@ -15,3 +15,12 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
     vim.wo.conceallevel = 0
   end,
 })
+
+-- PHP / Blade では `$` を単語の一部として扱う ($variable を一括で選択・補完できる)
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("php_iskeyword", { clear = true }),
+  pattern = { "php", "blade" },
+  callback = function()
+    vim.opt_local.iskeyword:append("$")
+  end,
+})
